@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TABORA 3D — Le restaurant en volume</title>
+<meta name="description" content="TABORA 3D : un restaurant que l'on traverse en volume. Scène interactive, ambiances cyan, réservation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a href="#universe" class="skip-link">Aller au contenu</a>
+
+<!-- fond 3D -->
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="bg-veil" aria-hidden="true"></div>
+
+<!-- NAV -->
+<header class="nav">
+  <a href="#top" class="logo">TABORA<span>°3D</span></a>
+  <nav class="nav-links" aria-label="Navigation">
+    <a href="#universe">Univers</a>
+    <a href="#ambiance">Ambiance</a>
+    <a href="#carte">Carte</a>
+    <button class="nav-cta" data-open-modal>Réserver</button>
+  </nav>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">// restaurant en volume · Abidjan</p>
+      <h1 class="hero-title">On ne le<br><span class="neon">visite</span><br>on le traverse</h1>
+      <p class="hero-sub">TABORA 3D est une salle que l'on parcourt comme un espace, pas comme une page. La lumière répond au geste. La table devient scène.</p>
+      <div class="hero-actions">
+        <a href="#universe" class="btn-fill">Entrer dans l'univers</a>
+        <a href="#carte" class="btn-line">Voir la carte</a>
+      </div>
+    </div>
+    <div class="scrollhint" aria-hidden="true">Faites défiler</div>
+  </section>
+
+  <!-- UNIVERS -->
+  <section class="universe" id="universe">
+    <div class="section-head reveal">
+      <p class="eyebrow">// l'espace</p>
+      <h2>Un volume habité</h2>
+      <p class="lead">Ici, le restaurant n'est pas une photo. C'est une géométrie que l'on déplace : murs de lumière, îlots flottants, reflets qui se déposent au sol.</p>
+    </div>
+    <div class="feature-grid">
+      <article class="feature reveal">
+        <span class="f-no">01</span>
+        <h3>Murs de lumière</h3>
+        <p>Des cloisons cyan qui se déploient selon l'heure. Le soir, la salle se referme autour des tables.</p>
+      </article>
+      <article class="feature reveal">
+        <span class="f-no">02</span>
+        <h3>Îlots flottants</h3>
+        <p>Les assiettes arrivent sur des plateaux suspendus, éclairés en volume.</p>
+      </article>
+      <article class="feature reveal">
+        <span class="f-no">03</span>
+        <h3>Reflets au sol</h3>
+        <p>Un plancher miroir capte la scène et la double, comme une seconde salle.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- AMBIANCE -->
+  <section class="ambiance" id="ambiance">
+    <figure class="amb-figure reveal">
+      <img src="img/amb-room.webp" alt="Salle du restaurant en volume néon cyan" loading="lazy" width="1024" height="576">
+    </figure>
+    <div class="amb-text reveal">
+      <p class="eyebrow">// l'ambiance</p>
+      <h2>La salle, en volume</h2>
+      <p>Une seule couleur dominante — le cyan — tenue comme un signal. Le violet n'intervient qu'en soutien, pour les dégradés lointains. Rien ne clignote sans raison.</p>
+    </div>
+  </section>
+
+  <!-- CARTE -->
+  <section class="carte" id="carte">
+    <div class="section-head reveal">
+      <p class="eyebrow">// la carte</p>
+      <h2>Ce qu'on y trouve</h2>
+    </div>
+    <div class="dish-grid">
+      <article class="dish reveal">
+        <img src="img/amb-dish.webp" alt="Plat ivoirien éclairé en cyan" loading="lazy" width="800" height="600">
+        <div class="dish-body">
+          <h3>Attiéké, poisson braisé</h3>
+          <p>Le classique, dressé en volume. Citron, piment, huile de palme.</p>
+          <span class="price">6 500 F</span>
+        </div>
+      </article>
+      <article class="dish reveal">
+        <div class="dish-body">
+          <h3>Kédjénou de poulet</h3>
+          <p>Mijoté canari, gingembre, tomate séchée. Longueur en bouche.</p>
+          <span class="price">7 200 F</span>
+        </div>
+      </article>
+      <article class="dish reveal">
+        <div class="dish-body">
+          <h3>Alloco, sauce arachide</h3>
+          <p>Plantain doré, sauce crémeuse. L'entrée qui ne rate jamais.</p>
+          <span class="price">3 800 F</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- CLOSING -->
+  <section class="closing">
+    <h2>Réservez votre <span class="neon">volume</span>.</h2>
+    <button class="btn-fill" data-open-modal>Réserver une table</button>
+  </section>
+</main>
+
+<!-- MODALE -->
+<div id="modal" class="modal" role="dialog" aria-modal="true" aria-label="Réservation" hidden>
+  <div class="modal-backdrop" data-close-modal></div>
+  <div class="modal-card">
+    <button class="modal-close" data-close-modal aria-label="Fermer">&#215;</button>
+    <p class="eyebrow">// réservation</p>
+    <h3>Une table en volume</h3>
+    <form id="resForm" class="res">
+      <label>Établissement
+        <select id="resPlace">
+          <option>TABORA 3D — Plateau</option>
+          <option>TABORA 3D — Cocody</option>
+        </select>
+      </label>
+      <div class="res-row">
+        <label>Date<input type="date" id="resDate" required></label>
+        <label>Heure<input type="time" id="resTime" value="20:00" required></label>
+      </div>
+      <label>Couverts
+        <input type="number" id="resGuests" min="1" max="12" value="2" required>
+      </label>
+      <button type="submit" class="btn-fill">Confirmer</button>
+      <p class="res-note" id="resNote" hidden>Demande <strong id="resSummary"></strong> enregistrée.</p>
+    </form>
+  </div>
+</div>
+
+<!-- Three.js (CDN, defer) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
